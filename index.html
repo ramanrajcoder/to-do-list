@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <h1>To-Do List</h1>
+      </div>
+      <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">
+        <span class="toggle-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════ STATS BAR ══════════════ -->
+  <section class="stats-bar">
+    <div class="stat">
+      <span class="stat-num" id="totalCount">0</span>
+      <span class="stat-label">Total</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num accent-green" id="completedCount">0</span>
+      <span class="stat-label">Done</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num accent-orange" id="pendingCount">0</span>
+      <span class="stat-label">Pending</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num accent-red" id="overdueCount">0</span>
+      <span class="stat-label">Overdue</span>
+    </div>
+  </section>
+
+  <main class="main-content">
+
+    <!-- ══════════════ ADD TASK FORM ══════════════ -->
+    <section class="add-task-panel">
+      <h2 class="panel-title">New Task</h2>
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="taskTitle">Task Title</label>
+          <input type="text" id="taskTitle" placeholder="What needs to be done?" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="taskPriority">Priority</label>
+          <div class="select-wrapper">
+            <select id="taskPriority">
+              <option value="low">🟢 Low</option>
+              <option value="medium" selected>🟡 Medium</option>
+              <option value="high">🔴 High</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="taskDeadline">Deadline</label>
+          <input type="date" id="taskDeadline" />
+        </div>
+      </div>
+      <button class="btn-add" id="addTaskBtn">
+        <span>+</span> Add Task
+      </button>
+    </section>
+
+    <!-- ══════════════ SORT + FILTER ══════════════ -->
+    <section class="controls-bar">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="pending">Pending</button>
+        <button class="filter-tab" data-filter="completed">Completed</button>
+      </div>
+      <div class="sort-wrapper">
+        <label for="sortSelect">Sort by</label>
+        <div class="select-wrapper small">
+          <select id="sortSelect">
+            <option value="default">Default</option>
+            <option value="priority">Priority</option>
+            <option value="deadline">Deadline</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ TASK LIST ══════════════ -->
+    <section class="task-list-section">
+      <ul class="task-list" id="taskList">
+        <!-- Tasks rendered by JS -->
+      </ul>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📋</div>
+        <p>No tasks here yet.</p>
+        <span>Add one above to get started!</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════ TASK ITEM TEMPLATE ══════════════ -->
+  <template id="taskTemplate">
+    <li class="task-item" draggable="true">
+      <div class="task-drag-handle" title="Drag to reorder">⠿</div>
+      <button class="task-check" aria-label="Toggle complete"></button>
+      <div class="task-body">
+        <span class="task-title"></span>
+        <div class="task-meta">
+          <span class="task-priority-badge"></span>
+          <span class="task-deadline"></span>
+        </div>
+      </div>
+      <button class="task-delete" aria-label="Delete task">✕</button>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
